@@ -2,6 +2,7 @@ import type { AppProps } from 'next/app';
 import { ThemeProvider } from 'next-themes';
 import Layout from '@/components/Layout';
 import '@/styles/globals.css';
+import '@/styles/story.css';
 import '@/styles/ink.css';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';

@@ -1,9 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { strike } from './strike';
 
-export function InkEcho({ enabled }: { enabled: boolean }) {
+export function InkEcho({ enabled, watching }: { enabled: boolean; watching: boolean }) {
+  const returning = useRef(false);
   useEffect(() => {
-    if (!enabled) return;
+    if (watching) {
+      returning.current = true;
+      return;
+    }
+    if (!enabled) {
+      returning.current = false;
+      return;
+    }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const study = new Image();
     if (!reduced.matches) study.src = '/images/mayank-study.webp';
@@ -58,7 +66,8 @@ export function InkEcho({ enabled }: { enabled: boolean }) {
     function click(event: MouseEvent) {
       if (event.target instanceof Element && event.target.closest('.ink-dot')) pulse('period');
     }
-    timer = window.setTimeout(() => pulse('arrival'), 820);
+    if (!returning.current) timer = window.setTimeout(() => pulse('arrival'), 820);
+    returning.current = false;
     window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('resize', clear);
     document.addEventListener('pointerdown', clear, true);
@@ -76,6 +85,6 @@ export function InkEcho({ enabled }: { enabled: boolean }) {
       document.removeEventListener('visibilitychange', clear);
       reduced.removeEventListener('change', clear);
     };
-  }, [enabled]);
+  }, [enabled, watching]);
   return null;
 }
