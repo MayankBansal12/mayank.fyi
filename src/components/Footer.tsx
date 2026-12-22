@@ -1,7 +1,8 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import Crossing from './lab/Crossing';
 
-export default function Footer() {
+export default function Footer({ accent }: { accent: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -12,7 +13,8 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className='h-8'>
+    <footer className='portfolio-end'>
+      <Crossing accent={accent} />
       {visible ? (
         <a
           href='#top'

@@ -28,7 +28,10 @@ type HomeProps = {
   writings: WritingIndexItem[];
 };
 
+const inks = ['#e34c30', '#148b85', '#4b72da', '#b04b91'];
+
 export default function Home({ writings }: HomeProps) {
+  const [accent, setAccent] = useState(inks[0]);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const closeProjectPreview = useCallback(() => setSelectedProject(null), []);
 
@@ -53,8 +56,35 @@ export default function Home({ writings }: HomeProps) {
               <HalftonePortrait />
             </div>
             <div className='portfolio-identity-copy'>
-              <h1 className='text-3xl leading-none font-semibold md:text-4xl'>
-                {home.hero.heading}
+              <h1
+                aria-label={home.hero.heading}
+                className='text-3xl leading-none font-semibold md:text-4xl'
+              >
+                {home.hero.heading.replace(/\.$/, '')}
+                <button
+                  className='ink-dot'
+                  type='button'
+                  aria-label='Change the ink color'
+                  title='change the ink'
+                  style={{ color: accent }}
+                  onClick={(e) => {
+                    setAccent(inks[(inks.indexOf(accent) + 1) % inks.length]);
+                    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                      const dot = e.currentTarget.firstElementChild;
+                      for (const animation of dot?.getAnimations() ?? []) animation.cancel();
+                      dot?.animate(
+                        [
+                          { transform: 'translateY(0)' },
+                          { transform: 'translateY(-.42em)', offset: 0.4 },
+                          { transform: 'translateY(0)' },
+                        ],
+                        { duration: 240, easing: 'ease-in-out' },
+                      );
+                    }
+                  }}
+                >
+                  <span>.</span>
+                </button>
               </h1>
               <p className='mt-2 text-sm text-board-muted md:text-base'>{home.hero.role}</p>
             </div>
@@ -132,7 +162,7 @@ export default function Home({ writings }: HomeProps) {
             </div>
           </div>
 
-          <div className='portfolio-section-divider mt-9' aria-hidden />
+          <div className='portfolio-section-divider' aria-hidden />
         </section>
 
         <PortfolioSection id='projects' title={home.sections.projects.title} seed={401}>
@@ -228,14 +258,8 @@ export default function Home({ writings }: HomeProps) {
         <section id='newsletter' className='portfolio-section scroll-mt-32'>
           <NewsletterSection />
         </section>
-
-        <Footer />
       </div>
-
-      <div className='portfolio-closing' aria-hidden>
-        <span className='portfolio-cross portfolio-cross-left' />
-        <span className='portfolio-cross portfolio-cross-right' />
-      </div>
+      <Footer accent={accent} />
       <ProjectPreviewModal
         key={selectedProject?.liveLink ?? 'closed'}
         project={selectedProject}
