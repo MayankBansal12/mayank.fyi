@@ -1,0 +1,88 @@
+/* One fixed, non-interactive overlay. The unshifted plates add back to
+   the exact original colours in both themes, including the paper. */
+.ink-strike,
+.ink-sheet,
+.ink-plate,
+.ink-plate > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  scrollbar-width: none;
+}
+.ink-strike {
+  position: fixed;
+  z-index: 55;
+  isolation: isolate;
+  clip-path: inset(0 6px);
+}
+.ink-plate > div {
+  contain: none;
+  isolation: isolate;
+}
+.ink-plate .portfolio-controls {
+  backdrop-filter: none;
+}
+.ink-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: cyan;
+  mix-blend-mode: multiply;
+}
+.ink-plate + .ink-plate {
+  mix-blend-mode: screen;
+}
+.ink-plate + .ink-plate::after {
+  background: red;
+}
+.ink-draft {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ink-strike > canvas:last-child {
+  position: absolute;
+  inset: 0;
+  width: 103%;
+  height: 102%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-strike {
+    display: none;
+  }
+}
+
+.print-toggle {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+}
+.print-toggle span:first-child {
+  text-transform: none;
+  font:
+    italic bold 17px Georgia,
+    serif;
+}
+.print-toggle[aria-pressed="true"] span:first-child {
+  text-shadow:
+    1.5px 0 #ed6076,
+    -1.5px 0 #29c5c5;
+}
+.print-toggle:hover {
+  background: var(--portfolio-row-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-toggle {
+    display: none;
+  }
+}

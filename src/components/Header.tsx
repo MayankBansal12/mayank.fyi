@@ -4,7 +4,13 @@ import RoughLink from '@/components/rough/RoughLink';
 import AppearanceControls from './AppearanceControls';
 import ThemeToggler from './ThemeToggler';
 
-const Header: React.FC = () => {
+const Header = ({
+  effects,
+  onToggleEffects,
+}: {
+  effects: boolean;
+  onToggleEffects: () => void;
+}) => {
   const router = useRouter();
   const showBackLink = router.pathname !== '/';
 
@@ -12,6 +18,17 @@ const Header: React.FC = () => {
     return (
       <header className='portfolio-controls sticky top-0 z-40 flex w-full justify-end'>
         <div className='flex items-center gap-1'>
+          <button
+            className='print-toggle'
+            type='button'
+            aria-label='ink glitch'
+            aria-pressed={effects}
+            title={effects ? 'Turn ink glitch off' : 'Turn ink glitch on'}
+            onClick={onToggleEffects}
+          >
+            <span aria-hidden='true'>Aa</span>
+            <span className='hidden sm:inline'>glitch {effects ? 'on' : 'off'}</span>
+          </button>
           <AppearanceControls />
           <ThemeToggler />
         </div>

@@ -2,7 +2,7 @@ import { Head, Html, Main, NextScript } from 'next/document';
 
 const preloaderBootScript = `
 try {
-  if (!sessionStorage.getItem('preloader-seen')) {
+  if (window.location.pathname !== '/' && !sessionStorage.getItem('preloader-seen')) {
     document.documentElement.classList.add('preloader-pending');
   }
 } catch (e) {}
@@ -21,7 +21,7 @@ export default function Document() {
         />
         <script
           // Runs before paint so first-session visits don't flash page content.
-          // Key must match PRELOADER_STORAGE_KEY in Preloader.tsx.
+          // Key matches Preloader.tsx.
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static boot script, no user input
           dangerouslySetInnerHTML={{ __html: preloaderBootScript }}
         />
