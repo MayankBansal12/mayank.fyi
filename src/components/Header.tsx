@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { IoIosArrowRoundBack } from 'react-icons/io';
 import RoughLink from '@/components/rough/RoughLink';
@@ -5,9 +6,11 @@ import AppearanceControls from './AppearanceControls';
 import ThemeToggler from './ThemeToggler';
 
 const Header = ({
+  onReplayStory,
   effects,
   onToggleEffects,
 }: {
+  onReplayStory?: () => void;
   effects: boolean;
   onToggleEffects: () => void;
 }) => {
@@ -17,6 +20,9 @@ const Header = ({
   if (!showBackLink) {
     return (
       <header className='portfolio-controls sticky top-0 z-40 flex w-full justify-end'>
+        <button type='button' className='story-replay' onClick={onReplayStory}>
+          <Play size={13} aria-hidden /> play the story
+        </button>
         <div className='flex items-center gap-1'>
           <button
             className='print-toggle'
