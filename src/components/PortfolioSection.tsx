@@ -24,7 +24,7 @@ export default function PortfolioSection({
         {note ? <p className='text-left text-xs text-board-muted sm:text-right'>{note}</p> : null}
       </header>
       {children}
-      <div className='portfolio-section-divider mt-9' data-seed={seed} aria-hidden />
+      <div className='portfolio-section-divider' data-seed={seed} aria-hidden />
     </section>
   );
 }
